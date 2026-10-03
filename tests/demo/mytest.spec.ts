@@ -1,0 +1,50 @@
+import { test, expect } from "@playwright/test";
+test("Should load homepage with correct title", async ({ page }) => {
+  // 1. Go to the homepage
+  await page.goto("https://katalon-demo-cura.herokuapp.com/");
+
+  //2. Assert that the title is correct
+  await expect(page).toHaveTitle("CURA Healthcare Service");
+
+  // 3. Assert header text is correct
+  await expect(page.locator("h1")).toHaveText("CURA Healthcare Service");
+});
+
+test(
+  "should do some something",
+  { tag: "@smoke" },
+  async ({ page }, testInfo) => {
+    await page.locator("h1").click();
+  },
+);
+
+test.only("Should demo locator for login locatory for 102 ", async ({
+  page,
+}) => {
+  // ✅`page.getBy*()' and `page. locator()' methods returns the 'locator' object
+  // ✅The above methods not to be 'awaited'
+  // ✅The type of locator is an `object
+  // Locators are LAZY until an action is fired on them
+
+  // 1. Luanch the URL
+  await page.goto("https://katalon-demo-cura.herokuapp.com/");
+
+  //2. click on the Main Appointment
+  //await page.getByRole("link", { name: "Make Appointment" }).click();
+  // Above we can write as below
+  let makeAppoinment = page.getByRole("link", { name: "Make Appointment" });
+  await makeAppoinment.click();
+ // console.log(
+   // `the type of locator : ${typeof makeAppoinment}, the value of locator : ${JSON.stringify(makeAppoinment)}`,
+  //);
+
+  await page.getByRole('heading', { name: 'We Care About Your Health' }).click();
+
+
+  //Invalid Locator
+ //let makeAppoinment1 = page.getByRole("link", { name: "Make Appointment" });
+  //await makeAppoinment1.click();
+
+
+  //await expect( page.getByText("Please login to make appointment."), ).toBeVisible();
+});
