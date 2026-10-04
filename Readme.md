@@ -200,3 +200,88 @@ npx playwright codegen https://katalon-demo-cura.herokuapp.com/
 
 ** Interacting With Web Elements **
 - codegen CLI: npx playwright codegen https://katalon-demo-cura.herokuapp.com/
+
+# Git Push changes
+- git add .
+- git status
+- git commit -m "Commit changes"
+- git status
+- git push origin Main or git push
+
+# 105 Button/link automation ts
+
+ ELEMENT: Button, Link
+
+@actions: 1. Click
+ 2. Press
+ 3. Double click
+ 4. Right click
+ 5. Hover if link
+ 6. [Optional] timeout if slow
+
+
+# how to comment line
+- Shift+Alt+A
+
+# Copy from one line to another line
+- Alt+Shift+downArrow
+
+# How to RUn
+- npm run <name of script> [avaiable under Package.json]
+
+# To Run Particular Browser
+- npx playwright test --project=chromium --headed
+
+# 106  element Text box
+ELEMENT:Text Box
+@actions
+1. Clear/click before filling
+2. Fill
+3. pressSequentially (Slow typing)
+
+# 107 drop down
+
+**
+ELEMENT: Dropdown
+
+@actions
+* 1. Assert default option
+* 2. Select by:
+- label
+- Index
+3. Assert the count
+* 4. Get all dropdown values
+
+@notes
+* - Selenium - Select class and 3 selectBy* methods
+* - WebdriverI0 - 3 selectBy* methods
+*/
+
+# Note: Method will display
+- CTRL+Space bar
+
+# 108 Radio and Checkbox Automation
+**
+ELEMENT: Checkbox/Radio button
+
+* @actions
+* 1. Assert the default option - to be checked/unchecked
+* 2. Check/uncheck
+* @notes
+* - Radio button - Allows to select only one option
+- Checkbox - Allows for multi-entry
+*/
+
+# 109
+** Iterating Over List Of Elements - Capture the Flow **
+npx playwright codegen https://www.saucedemo.com/
+
+- codegen CLI:
+
+** Scenario :**
+1. Login as standard user
+2. Get a list of products with its price
+3. Assert that all products have non-zero dollar value
+
+
+

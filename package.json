@@ -12,8 +12,12 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "Inventory" : "npx playwright test tests/functional/inventory.spec.ts --project=chromium --headed",
     "login" : "npx playwright test tests/functional/login.spec.ts --headed",
+    "make-aptmt" : "npx playwright test tests/functional/make.aptmt.spec.ts --headed",
+    "ele-handling-make-aptmt" : "npx playwright test tests/demo/ele.handling.make.aptmt.spec.ts --project=chromium --headed",
     "demo" : "npx playwright test tests/demo/mytest.spec.ts --headed"
+
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

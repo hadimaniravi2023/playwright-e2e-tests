@@ -1,0 +1,8 @@
+{
+    "_apiName": "Locator",
+    "_frame": {
+        "_type": "Frame",
+        "_guid": "frame@f59e3565ce699c7578c6d81b1664a8b7"
+    },
+    "_selector": "internal:role=link[name=\"Make Appointment\"i]"
+}
