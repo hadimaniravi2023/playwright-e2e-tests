@@ -511,6 +511,33 @@ For Allure Report Open-->Download Allure report to local download folder: URL Ta
 # 177 Jenkins installation on windows
 To download New Java Version? -->https://adoptium.net/ -->Market Place-->Select the Required Java version
 
+# 179 Jenkins Setup A Pipleline
+Open URL : http://localhost:8080/ and Username: Admin and Pass:K..*1234
+# --To Create Piple line? New Item---> Pipeline -->Piple line : select Defination from "Pipleline Script from SCM"
+ -->SCM> as "GIT" -->Add the Repository URL: https://github.com/hadimaniravi2023/playwright-e2e-tests.git from Git HUH
+ Note: No need to provide credentials -->Branch Specifier (blank for 'any')? as "*/main" (from "*/master" )
+And Script Path : JenkinsFile -->Click on Save
+
+# ** Install the following
+# ** Jenkins Pipeline Setup **
+1.Setup a pipeline with the following settings
+  1. Set up the git URL
+2. Add ** plugins **
+   1. node.js
+  2. Allure
+3. Setup ** tools **
+  1. Node.js (pickup the LTS version)
+  2. Allure Commandline
+4. Run the pipeline
+5. Done!
+
+Note: Go to Jenkins-->Manage Jenkins -->Plugins-->Click on Available Plugin
+Install Node.js and Allure
+
+After Plugins are installed Again Go to Jenkins-->Manage Jenkins -->Tools -->will confirm NodeJS installations and Allure Commandline installations
+
+# 1. NodeJS Installation --Setup --> Node Name: node26 and Version : node261.13.11
+# 2. Allure Installation : Allure Commandline installations -->Name: Allure --> Version : 2.43.0
 
 
 
