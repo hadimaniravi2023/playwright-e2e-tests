@@ -509,7 +509,7 @@ For Allure Report Open-->Download Allure report to local download folder: URL Ta
   it will open allure report
 
 # 177 Jenkins installation on windows
-
+To download New Java Version? -->https://adoptium.net/ -->Market Place-->Select the Required Java version
 
 
 

@@ -48,3 +48,16 @@ jobs:
           name: allure-report
           path: allure-report/
           retention-days: 30
+      - name: Add Allure viewing instructions
+        if: ${{ always() }}
+        run: |
+          {
+            echo "## View the Allure report"
+            echo ""
+            echo "Download and extract the \`allure-report\` artifact, then run:"
+            echo ""
+            echo '```bash'
+            echo 'npm install --global allure-commandline'
+            echo 'allure open --host 127.0.0.1 --port 5050 allure-report'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
