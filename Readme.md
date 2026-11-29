@@ -505,7 +505,7 @@ TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
 - [Github Action] (https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
 
 # 176 Git Hub Actions in Allure Reporter
-For Allure Report Open-->Download Allure Results(Note: Not Allure report) to local download folder: URL Tab enter CMD and Enter Allure Serve -->
+For Allure Report Open-->Download Allure Results(Note: Not Allure report and Zip file to extract) to local download folder: URL Tab enter CMD and Enter Allure Serve -->
   it will open allure report (Ex: C:\Users\hadim\Downloads> allure serve)
 
 # 177 Jenkins installation on windows
