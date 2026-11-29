@@ -25,7 +25,8 @@ jobs:
         run: npm install --global allure-commandline
       - name: Run Playwright tests
         #run: npx playwright test
-        run: npm run make-aptmt
+        #run: npm run make-aptmt
+        run: npx playwright test tests/functional/make.aptmt.spec.ts --project=chromium
       - name: Generate Allure report
         if: ${{ always() }}
         run: allure generate allure-results --clean --output allure-report
