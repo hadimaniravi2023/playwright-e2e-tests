@@ -18,7 +18,7 @@ test(
   },
 );
 
-test.only("Should demo locator for login locatory for 102 ", async ({
+test("Should demo locator for login locatory for 102 ", async ({
   page,
 }) => {
   // ✅`page.getBy*()' and `page. locator()' methods returns the 'locator' object
@@ -48,3 +48,13 @@ test.only("Should demo locator for login locatory for 102 ", async ({
 
   //await expect( page.getByText("Please login to make appointment."), ).toBeVisible();
 });
+
+test("Should demo config", async ({page}, testInfo) =>{
+  console.log('>> config at run-time : ${JSON.stringify(testInfo.config)}');
+});
+
+test.only("should demo fixture", async ({page, browserName}, testInfo) =>{
+  console.log(`>> browserName at run-time : ${browserName}`);
+});
+
+

@@ -284,4 +284,237 @@ npx playwright codegen https://www.saucedemo.com/
 3. Assert that all products have non-zero dollar value
 
 
+# 111 Playwright Debugging Options
+How to Open Command Prompt? -->CTRL+~(Symbol)
+How to Run Script from particluar Sec file(create speck in Package.json)? npm run Inventory
+
+# 112 debug in UI Mode
+"debug-make-aptmt-UI" : "npx playwright test tests/demo/demo.make.aptmt.spec.ts --project=chromium --ui --headed",
+
+# 113 Debug using CLI Command
+"debug:cli" : "PWDEBUG=1 npx playwright test tests/demo/demo.make.aptmt.spec.ts",
+Alternative wasy is : await page.pause();
+
+# 114 denig isomg Trace Viewer
+ "debug:trace" : "npx playwright test tests/demo/demo.make.aptmt.spec.ts --trace on",
+ Note: For window we can use the below command:
+ "debug:cli" : "set PWDEBUG=1 && npx playwright test tests/demo/demo.make.aptmt.spec.ts",
+
+ # 115 Allure Reporter
+ ** Allure Setup **
+1. Check if allure is installed globally ->`allure --version`, if not present
+2. Install allure commandline globally -> npm install -g allure-commandling
+3. Install 'Allure' Reporter for project level - `npm install -D allure-playwright`
+Note: this Steps add into the Package.JSON-->DevDependencies Node -->Open Terminal and run : 
+npm install -D allure-playwright
+-->After installing in Package.json-->will find in the DevDepencides node as : 
+"allure-playwright": "^3.14.0"
+4. Add it in the config file(How to Add into Our Project?--?Playwright.config.ts-->search Reporter as of now it has only HTML SO add like this : reporter: [["html"],["allure-playwright"]],)
+'''ts
+reporter: [
+['html'],  // Default Playwright HTML reporter
+['allure-playwright'], // Allure reporter
+],
+Note: Run Any one Spec file then it will create : Allure-Results folder
+
+6. Run a test and confirm that the new folder is created - `allure-results'
+7. Spin up the report -> `allure serve'
+8. Done!
+
+# 117 : Allure reporter Configuration
+
+** Allure Advanced Setup **
+For more detailed reporting, you can configure additional options:
+
+reporter: [
+
+'html',
+
+open: 'never', // Don't auto-open HTML report
+
+[
+
+'allure-playwright',
+
+detail: true,
+suiteTitle: true,
+environmentInfo: {
+name: 'TEST',
+appName: "CURA",
+Release: 'Release 1.1',
+nodeversion: process.version
+
+],
+
+# 118 Test Config Overview
+Refer the Documents : https://playwright.dev/docs/api/class-testinfo
+
+# 120 Screenshots
+** Screenshot **
+1. Config options -> `use` -> `screenshot`
+2. At test scope level
+----
+
+Playwright.config.ts---> Add under use -->screenshot: "on" OR  screenshot: "only-on-failure" 
+
+# Customize Screenshot:
+ /**
+     * Add custom screenshot for the login page
+     * 
+     */
+
+   let Fullpagescreenshot = await page.screenshot({ fullPage: true });
+   await testInfo.attach("login page", { body: Fullpagescreenshot, contentType: "image/png"});
+
+# 121 Video Capturing
+Playwright.config.ts---> Add under use -->video: "retain-on-failure"
+
+# 122: Annotation
+
+# 123: Tags 
+package.json File : "demo:tag:pw-basic-cap": "npx playwright test --grep @smoke --headed",
+--And Run in Terminal : npm run 
+
+Note: For mac/Bash: "demo:tag:pw-basic-cap": "npx playwright test --grep @smoke --headed",
+But Windows "@smoke"-->
+"demo:tag:pw-basic-cap": "npx playwright test --grep "@smoke" --headed", (Not confirm but not working)
+
+# 124 Auto waiting
+
+
+
+
+
+# 167 : Copilot and MCP sever
+--> To Open Command Prompt : CTRL+SHIFT+P (OR: View-->Command Palette) -->Enter Help About --> it will give VS Code Version
+
+GitHub Copilot Setup **
+
+Pre-Requisite
+1. Should have a valid -`github` credentials
+2. Latest VSCode installed ( `Command Palette -> Help:About`)
+
+Check
+1. The signed-in user in VS Code
+2. GitHub -> Profiles should showup your current plan
+3. Done !
+
+--> To check the User In VS Code: Profile icon left side bottom-->username(github)
+
+Note : Setup in VS Code Editor : https://code.visualstudio.com/docs/setup/copilot
+
+
+# 169 Playwright MCP Server Setup
+** Playwright MCP Server Setup **
+1. Create `.vscode/mcp.json` in the workspace
+2. This config has two structure
+
+...json
+"servers": {} - Contains the list of MCP servers and their configurations
+"inputs: []- Optional placeholders for sensitive information like API keys
+..
+3. Add the playwright MCP server config
+4. Done!
+
+Documennt Reference : [github.com/microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
+
+Copy below 👍
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    }
+  }
+}
+
+Refer the Other Configuration for MCP Server Settings: https://code.visualstudio.com/docs/agent-customization/mcp-servers
+
+
+# 170 Playwright MCP Server in Action
+How to Check Playwright MCP? -->Open Quick Access -->Show and Run Commands> OR CTRL+SHIFT+P
+-->Enter >MCP -->It will give MCP Server
+
+How to Start MCP Server? -->Click on Start in mcp.json
+How to Start Chat? either Toggle Chat (Edit text box) or Toggle secondary side bar (CTRL+SHIFT+B)
+
+# ** Playwright MCP Server - In Action **
+1. Create a new spec file called `multi.window. spec.ts` under my
+functional folder
+2. And capture the flows as below:
+- Navigate to the site: https://the-internet.herokuapp.com/
+- Click on "Multiple Windows" link
+- Navigate to the newly opened window and assert the tile
+- Click the link on that new window
+- Navigate to the next window that is opened
+- Assert the header text
+- Come back to the parent window
+3. Add a new key in `package. json` file
+4. And run the spec in `headed` Mode
+
+Note: Copy the above Line from 1 to 4 and Paste in the Chat and Click on Hit or Enter
+-->It will generate the code
+
+
+# 171 Git Hub Copilot Mode
+How many Chat Modes in VS Code?
+1. Inline Mode
+2. Ask Mode
+3. Edit Mode
+4. Agent Mode
+
+# 172 Practical Demo Playwright MCP Copilot Modes
+Completed
+
+# 173: Devops and CI Integration
+
+# 174: Overview of YML/YAML File
+Install Extension: Git Hub Actions and YAML JSON
+
+Note: Collpase -->CTRL+K and 0
+To Expand-->CTRL+K and J
+
+Convert YAMS to JSON? CTRL+A and CTRL+SHIFT+P -> USE the Extnsion YAMS+JSON
+
+# 175: Git HUB Actions
+
+** GitHub Actions **
+1. Format this file `Alt + Shift + F / Option + Shift + F`
+2. Update the Actions checkout verion to `v5`- as per the pw doco
+3. Change the target `push` branch name
+4. Add env keys in `GitHub Secrets` (Note: Go to GIT HUB & Repository -->Settings -->Security &       Quality -->Scret and Varaibles-->Click on Actions-->click on Repository Secret-->Add RUNNER in New Scret(Not from .env we will find Runner-)-->enter CI in Secret-->Click Secret)
+5. Update the keys in `playwright. yml` file (How to Formate: CTRL+A and CTRL+SHIFT+F)
+
+```yml
+env:
+RUNNER: ${{ secrets.RUNNER }}
+TEST_USER_NAME: ${{ secrets. TEST_USER_NAME }}
+TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+```
+6. Update the targets' test key (e.g.`npm run test:make-apt`)
+7. Run and confirm the test
+8. View the basic HTML Report
+9. Done !
+
+# ** Tips :**
+1. Understand the `CI` setting in the config file
+
+** Reference :**
+- [Github Action] (https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

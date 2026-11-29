@@ -12,15 +12,22 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "Inventory" : "npx playwright test tests/functional/inventory.spec.ts --project=chromium --headed",
-    "login" : "npx playwright test tests/functional/login.spec.ts --headed",
-    "make-aptmt" : "npx playwright test tests/functional/make.aptmt.spec.ts --headed",
-    "ele-handling-make-aptmt" : "npx playwright test tests/demo/ele.handling.make.aptmt.spec.ts --project=chromium --headed",
-    "demo" : "npx playwright test tests/demo/mytest.spec.ts --headed"
-
+    "multi-window": "npx playwright test tests/functional/multi.window.spec.ts --project=chromium --headed",
+    "demo:tag:pw-basic-cap": "npx playwright test --grep @smoke --headed",
+    "pw-basic-cap": "npx playwright test tests/demo/pw.basic.cap.make.aptmt.spec.ts --headed",
+    "debug:trace": "npx playwright test tests/demo/demo.make.aptmt.spec.ts --trace on",
+    "debug:cli": "set PWDEBUG=1 && npx playwright test tests/demo/demo.make.aptmt.spec.ts",
+    "debug:UI": "npx playwright test tests/demo/demo.make.aptmt.spec.ts --ui --headed",
+    "debug-make-aptmt": "npx playwright test tests/demo/demo.make.aptmt.spec.ts --project=chromium --headed",
+    "Inventory": "npx playwright test tests/functional/inventory.spec.ts --project=chromium --headed",
+    "login": "npx playwright test tests/functional/login.spec.ts --headed",
+    "make-aptmt": "npx playwright test tests/functional/make.aptmt.spec.ts --headed",
+    "ele-handling-make-aptmt": "npx playwright test tests/demo/ele.handling.make.aptmt.spec.ts --project=chromium --headed",
+    "demo": "npx playwright test tests/demo/mytest.spec.ts --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "@types/node": "^26.5.1"
+    "@types/node": "^26.5.1",
+    "allure-playwright": "^3.14.0"
   }
 }
