@@ -504,6 +504,8 @@ TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
 ** Reference :**
 - [Github Action] (https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
 
+# 176 Git Hub Actions in Allure Reporter
+
 
 
 
