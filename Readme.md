@@ -539,7 +539,22 @@ After Plugins are installed Again Go to Jenkins-->Manage Jenkins -->Tools -->wil
 # 1. NodeJS Installation --Setup --> Node Name: node26 and Version : node261.13.11
 # 2. Allure Installation : Allure Commandline installations -->Name: Allure --> Version : 2.43.0
 
+180. Jenkins - Running The Pipeline
 
+** Jenkins Pipeline Run **
+1. Jekins file Creation
+2. Set up credentials
+3. Run the file pipeline
+4. Know the workspace
+5. Know the stages
+6. Allure Reporter
+7. Done!
+
+Note: In Jenkins File in VSCode ---> Getthe tools from Jenkins (http://localhost:8080/manage/configureTools/ OR Jenkins login-->Manage Jenkins-->Tools--Get the Name of Node and Allure installation and copy and Paste in Jenkins file in VS Code)
+
+# Jenkins Credentials ? --> Manage Jenkins-->Security-->Credentials -->Global And Add the Credentails from Env.Config file and Jenkins file
+
+Note: Push the code to Git Hub then only Able to Run Playwright e2e
 
 
 
