@@ -46,6 +46,7 @@ pipeline {
         allure([
             includeProperties: false,
             jdk: '',
+            commandline: 'Allure', // Must match the Name from Step 2
             properties: [],
             reportBuildPolicy: 'ALWAYS',
             results: [[path: 'allure-results']]
