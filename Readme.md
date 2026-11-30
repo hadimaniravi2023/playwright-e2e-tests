@@ -556,6 +556,11 @@ Note: In Jenkins File in VSCode ---> Getthe tools from Jenkins (http://localhost
 
 Note: Push the code to Git Hub then only Able to Run Playwright e2e
 
+# Note:  Missing "Pipeline Overview" and "Restart from Stage"
+• Why "Pipeline Overview" is missing: This comes from a separate plugin called Pipeline Graph View.
+	• Fix: Go to Manage Jenkins → Plugins → Available plugins, search for Pipeline Graph View, and install it.
+
+
 
 
 
