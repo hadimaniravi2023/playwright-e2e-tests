@@ -585,7 +585,7 @@ npm install -D @playwright/test@latest
 npx playwright install
 
 # ** Installation Steps **
-1. Run `npx playwright init-agents -- loop=vscode`
+1. Run `npx playwright init-agents --loop=vscode`
 2. Check the generated files
 3. Done !
 
