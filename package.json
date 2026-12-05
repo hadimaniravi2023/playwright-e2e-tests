@@ -5,7 +5,8 @@
   "keywords": [
     "playwright",
     "playwright-e2e-tests",
-    "playwright-MCP"
+    "playwright-MCP",
+    "playwright-api-tests"
   ],
   "license": "ISC",
   "author": "Ravi",
@@ -20,10 +21,12 @@
     "debug:UI": "npx playwright test tests/demo/demo.make.aptmt.spec.ts --ui --headed",
     "debug-make-aptmt": "npx playwright test tests/demo/demo.make.aptmt.spec.ts --project=chromium --headed",
     "Inventory": "npx playwright test tests/functional/inventory.spec.ts --project=chromium --headed",
+    "login:scenarios": "npx playwright test tests/functional/positive-login.spec.ts tests/functional/negative-login.spec.ts --project=chromium --headed",
     "login": "npx playwright test tests/functional/login.spec.ts --headed",
     "make-aptmt": "npx playwright test tests/functional/make.aptmt.spec.ts --headed",
     "ele-handling-make-aptmt": "npx playwright test tests/demo/ele.handling.make.aptmt.spec.ts --project=chromium --headed",
-    "demo": "npx playwright test tests/demo/mytest.spec.ts --headed"
+    "demo": "npx playwright test tests/demo/mytest.spec.ts --headed",
+    "login:Postive scenarios": "npx playwright test tests/functional/positive-login.spec.ts --project=chromium --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

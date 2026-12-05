@@ -1,0 +1,91 @@
+- generic [active] [ref=f7e1]:
+  - link "" [ref=f7e2] [cursor=pointer]:
+    - /url: "#"
+  - navigation [ref=f7e4]:
+    - list [ref=f7e5]:
+      - link "" [ref=f7e6] [cursor=pointer]:
+        - /url: "#"
+      - listitem [ref=f7e8]:
+        - link "CURA Healthcare" [ref=f7e9] [cursor=pointer]:
+          - /url: ./
+      - listitem [ref=f7e10]:
+        - link "Home" [ref=f7e11] [cursor=pointer]:
+          - /url: ./
+      - listitem [ref=f7e12]:
+        - link "History" [ref=f7e13] [cursor=pointer]:
+          - /url: history.php#history
+      - listitem [ref=f7e14]:
+        - link "Profile" [ref=f7e15] [cursor=pointer]:
+          - /url: profile.php#profile
+      - listitem [ref=f7e16]:
+        - link "Logout" [ref=f7e17] [cursor=pointer]:
+          - /url: authenticate.php?logout
+  - banner [ref=f7e18]:
+    - generic [ref=f7e19]:
+      - heading "CURA Healthcare Service" [level=1] [ref=f7e20]
+      - heading "We Care About Your Health" [level=3] [ref=f7e21]
+      - link "Make Appointment" [ref=f7e22] [cursor=pointer]:
+        - /url: ./index.php#appointment
+  - generic [ref=f7e25]:
+    - generic [ref=f7e26]:
+      - heading "Make Appointment" [level=2] [ref=f7e27]
+      - separator [ref=f7e28]
+    - generic [ref=f7e29]:
+      - generic [ref=f7e30]:
+        - generic [ref=f7e31]: Facility
+        - combobox "Facility" [ref=f7e33]:
+          - option "Tokyo CURA Healthcare Center" [selected]
+          - option "Hongkong CURA Healthcare Center"
+          - option "Seoul CURA Healthcare Center"
+      - generic [ref=f7e36] [cursor=pointer]:
+        - checkbox "Apply for hospital readmission" [ref=f7e37]
+        - text: Apply for hospital readmission
+      - generic [ref=f7e38]:
+        - generic [ref=f7e39]: Healthcare Program
+        - generic [ref=f7e40]:
+          - generic [ref=f7e41] [cursor=pointer]:
+            - radio "Medicare" [checked] [ref=f7e42]
+            - text: Medicare
+          - generic [ref=f7e43] [cursor=pointer]:
+            - radio "Medicaid" [ref=f7e44]
+            - text: Medicaid
+          - generic [ref=f7e45] [cursor=pointer]:
+            - radio "None" [ref=f7e46]
+            - text: None
+      - generic [ref=f7e47]:
+        - generic [ref=f7e48]: Visit Date (Required)
+        - generic [ref=f7e50]:
+          - textbox "Visit Date (Required)" [ref=f7e51]:
+            - /placeholder: dd/mm/yyyy
+          - generic [ref=f7e52]: 
+      - generic [ref=f7e54]:
+        - generic [ref=f7e55]: Comment
+        - textbox "Comment" [ref=f7e57]
+      - button "Book Appointment" [ref=f7e60] [cursor=pointer]
+  - contentinfo [ref=f7e61]:
+    - generic [ref=f7e64]:
+      - heading [level=4] [ref=f7e65]:
+        - strong [ref=f7e66]: CURA Healthcare Service
+      - paragraph [ref=f7e67]: Atlanta 550 Pharr Road NE Suite 525Atlanta, GA 30305
+      - list [ref=f7e68]:
+        - listitem [ref=f7e69]:
+          - generic [ref=f7e70]: 
+          - text: (678) 813-1KMS
+        - listitem [ref=f7e71]:
+          - generic [ref=f7e72]: 
+          - link "info@katalon.com" [ref=f7e73] [cursor=pointer]:
+            - /url: mailto:info@katalon.com
+      - list [ref=f7e74]:
+        - listitem [ref=f7e75]:
+          - link "" [ref=f7e76] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f7e78]:
+          - link "" [ref=f7e79] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f7e81]:
+          - link "" [ref=f7e82] [cursor=pointer]:
+            - /url: "#"
+      - separator [ref=f7e84]
+      - paragraph [ref=f7e85]: Copyright © CURA Healthcare Service 2026
+    - link "" [ref=f7e86] [cursor=pointer]:
+      - /url: "#top"

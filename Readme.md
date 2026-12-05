@@ -594,6 +594,17 @@ npx playwright install
 - [Playwright Agents] (https://playwright.dev/docs/test-agents)
 - [Agents md] (https://github.com/openai/agents.md?tab=readme-ov-file)
 
+# 183. Planner Agent - Demo - Done
+
+# 184. Generator & Healer Agent - Demo
+
+In my Below CURA File Not generated : So for Me file name: test.plan.md
+
+--
+CURA Healthcare Service - Login Functionality Test Plan(As per Video)
+
+How to check avaiable Run? npm run --> it will give avaialble key to run
+
 
 
 
