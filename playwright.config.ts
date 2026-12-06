@@ -17,7 +17,8 @@ console.log('Hello from Config file');
 export default defineConfig({
   testDir: "./tests",
  /*gobalTimeout: 10_000,*/
- globalTimeout: 60_000,
+ //globalTimeout: 60_000,
+ globalTimeout: 3 * 60 * 60 * 1000, //- 3 hours
 
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -28,6 +29,10 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+
+  /* Configure level Assert timeout*/
+expect: {timeout: 10_000},
+
   //reporter: 'html',
   reporter: [
     [
@@ -61,7 +66,9 @@ export default defineConfig({
     navigationTimeout: 30_000,
    // screenshot: "on"
    screenshot: "only-on-failure",
-  video: "retain-on-failure",
+   //later required for uncomment
+  //video: "retain-on-failure",
+  //actionTimeout: 10_000
   },
 
   /* Configure projects for major browsers */

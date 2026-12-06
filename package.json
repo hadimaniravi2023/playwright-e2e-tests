@@ -13,6 +13,8 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "pw-adv-cap-login-cliAPI": "set DEBUG=pw:api&& npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
+    "pw-adv-cap-login": "npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
     "multi-window": "npx playwright test tests/functional/multi.window.spec.ts --project=chromium --headed",
     "demo:tag:pw-basic-cap": "npx playwright test --grep @smoke --headed",
     "pw-basic-cap": "npx playwright test tests/demo/pw.basic.cap.make.aptmt.spec.ts --headed",

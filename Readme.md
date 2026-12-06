@@ -380,6 +380,83 @@ But Windows "@smoke"-->
 "demo:tag:pw-basic-cap": "npx playwright test --grep "@smoke" --headed", (Not confirm but not working)
 
 # 124 Auto waiting
+Reference : https://playwright.dev/
+
+# 125 Practical demo - Auto - Waiting
+
+/ **
+* Capability: Auto-waiting
+* @scenarios
+* 1. Just locator element - Lazy
+* 2. Invalid locator on action method
+* 3. Valid locator but invalid action
+* 4. Invalid locator on expect method
+*/
+
+
+
+/** 
+ * 
+ * * Capability: Auto-waiting
+* @scenarios
+* 1. Just locator element - Lazy
+   ->    No action, proves that element is LAZY
+* 2. Invalid locator on action method
+   ->   Error: locator.fill: Test timeout of 30000ms exceeded.
+* 3. Valid locator but invalid action
+   ->   Error: locator.check: Error: Not a checkbox or radio button
+* 4. Invalid locator on expect method
+   ->   Error: expect(locator).toContainText(expected) failed, Timeout: 5000ms
+*/
+
+
+# 126 TimeOuts
+References : https://playwright.dev/docs/test-timeouts
+
+# 127. Practical Demo  - Timeouts
+
+1. --> Action level timeout(pw.adv.cap.login.sepc.ts): 
+ await page.getByRole("button", { name: "login" }).click({timeout:10_000});
+
+2. --> Global Leve define action timeout--> Go to  `Playwright.config.ts`
+   and Add as `actionTimeout: 10_000` under USE {} node. 
+
+3. Assert condition under action
+  await expect(page.locator("h5")).toContainText("Make Appointment", { timeout: 10_000 });
+
+4. in Configure level for Assert Condition --> Go to  `Playwright.config.ts`
+
+  /* Configure level Assert timeout*/
+  expect: {timeout: 10_000},
+
+5. Timeout
+
+    test.slow()
+    test.setTimeout(30_000)
+6. Terminal-->npx playwright test --help
+   -->Copy From Terminal -->Create File under Debug folder -->pw.cli.options.log
+
+7. Navigation
+  await page.goto("https://katalon-demo-cura.herokuapp.com/",{timeout:10_000});
+
+  for Global Level: 
+  globalTimeout: 60_000,
+
+  or :  globalTimeout: 3 * 60 * 60 * 1000, //- 3 hours
+
+128. Advanced Debugging - PW API Level
+
+** Advanced Debugging - PW API Level **
+- Set `DEBUG=pw: api` to view the API level logs
+- Other namespaces exist too, e.g. `pw: browser*, pw: channel*, pw:protocol *.`
+
+For Windows:"pw-adv-cap-login-cliAPI": "set DEBUG=pw:api&& npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
+
+For MAC: "pw-adv-cap-login-cliAPI": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
+
+
+
+
 
 
 
