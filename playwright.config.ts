@@ -75,7 +75,15 @@ expect: {timeout: 10_000},
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { 
+        //comment Below line for to run the test in maximized window and Below Viewreport and LaunchOptions are required for to run the test in maximized window
+        //...devices["Desktop Chrome"],
+        viewport: null,
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
+       },
+
     },
 
     // {

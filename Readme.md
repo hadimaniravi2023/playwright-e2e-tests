@@ -455,6 +455,67 @@ For Windows:"pw-adv-cap-login-cliAPI": "set DEBUG=pw:api&& npx playwright test t
 For MAC: "pw-adv-cap-login-cliAPI": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
 
 
+129. Chrome - Browser Args
+Under: Playwright.config.ts
+
+  /* Configure projects for major browsers */
+  projects: [
+    {
+      name: "chromium",
+      use: { 
+        ...devices["Desktop Chrome"],
+        viewport: null,
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
+       },
+
+    },
+
+Note:   ...devices["Desktop Chrome"], this line above becuse it will pick it from the `config-at-runtime.json` under debug folder
+
+Refere for More Configuration from URl : https://peter.sh/experiments/chromium-command-line-switches/
+
+-------
+# Instructions and Notes
+
+## In this session ...
+
+## Common Combinations
+
+### For Stable CI Testing
+```ts
+
+args:[
+"--no-sandbox",
+"--disable-dev-shm-usage",
+"--disable-gpu",
+"--disable-extensions",
+"--disable-background-networking",
+"--no-first-run",
+"--disable-default-apps"
+]
+````
+
+### For Cross-Origin Testing
+ts
+
+args: [
+"--disable-web-security",
+"--disable-features=VizDisplayCompositor",
+"--allow-running-insecure-content",
+"--disable-background-networking"
+]
+````
+
+### For Mobile
+
+``ts
+args: [
+"--use-mobile-user-agent",
+"--touch-events=enabled",
+"--enable-viewport-meta"
+]
 
 
 
