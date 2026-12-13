@@ -6,8 +6,9 @@ import { defineConfig, devices } from '@playwright/test';
  */
 import dotenv from 'dotenv';
 import path from 'path';
-// Load .env from the root folder
-dotenv.config({ path: path.resolve(__dirname, '.env') });
+// Load the environment used by this project.
+//dotenv.config({ path: path.resolve(__dirname, '.env') }); //Not Working existing code
+dotenv.config({ path: path.resolve(__dirname, "tests-examples", ".env") });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -32,7 +33,8 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
 
 /* Global Setup to Delete Allure Results */
-globalSetup: require.resolve("./tests/helpers/global-setup.ts"),
+//globalSetup: require.resolve("./tests/helpers/global-setup.ts"),
+globalSetup: require.resolve(`./tests/helpers/global-setup.ts`),
 
   /* Configure level Assert timeout*/
 expect: {timeout: 10_000},

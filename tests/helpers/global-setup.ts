@@ -2,8 +2,6 @@ import { type FullConfig } from "@playwright/test";
 import path from "path";
 import fs from "fs";
 import { cwd } from "process";
-import "dotenv/config"; // Ensures .env is loaded even if not imported in playwright.config.ts
-
 export default async function globalSetup(config: FullConfig) {
   console.log(`[INFO]: Starting the Global Setup ....`);
   console.log(`Runner value: ${process.env.RUNNER}`); // Changed from .runner to .RUNNER

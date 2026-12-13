@@ -560,7 +560,15 @@ Note: in Playwright.config.js
 Uncomment this line:
 import dotenv from 'dotenv';
 import path from 'path';
-dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+------------
+Note: Not Working below line 
+dotenv.config({ path: path.resolve(__dirname, '.env') }); 
+
+# Working for below line
+dotenv.config({ path: path.resolve(__dirname, "tests-examples", ".env") });
+-----------
+
 
 and Open Terminal -->Install dotenv(it is package)
 npm install -D dotenv
@@ -575,6 +583,7 @@ After installation successfull: in Package.json file able to see the dontEvn Key
   }
 
 
+# 133. Global Teardown Setup
 
 
 
