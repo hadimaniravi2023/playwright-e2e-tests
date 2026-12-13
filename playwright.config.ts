@@ -4,9 +4,10 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+// Load .env from the root folder
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -16,7 +17,7 @@ console.log('Hello from Config file');
 
 export default defineConfig({
   testDir: "./tests",
- /*gobalTimeout: 10_000,*/
+/*gobalTimeout: 10_000,*/
  //globalTimeout: 60_000,
  globalTimeout: 3 * 60 * 60 * 1000, //- 3 hours
 
@@ -29,6 +30,9 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+
+/* Global Setup to Delete Allure Results */
+globalSetup: require.resolve("./tests/helpers/global-setup.ts"),
 
   /* Configure level Assert timeout*/
 expect: {timeout: 10_000},

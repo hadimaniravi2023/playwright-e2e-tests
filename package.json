@@ -13,6 +13,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "login:global": "npx playwright test tests/functional/login.spec.ts",
+    "hooks1-demo": "npx playwright test tests/demo/hooks-demo1.spec.ts --project=chromium --headed",
+    "hooks-demo": "npx playwright test tests/demo/hooks-demo.spec.ts --project=chromium --headed",
     "pw-adv-cap-login-cliAPI": "set DEBUG=pw:api&& npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
     "pw-adv-cap-login": "npx playwright test tests/demo/pw.adv.cap.login.spec.ts --project=chromium --headed",
     "multi-window": "npx playwright test tests/functional/multi.window.spec.ts --project=chromium --headed",
@@ -32,7 +35,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.5.1",
-    "allure-playwright": "^3.14.0"
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.14.0",
+    "dotenv": "^18.0.10"
   }
 }

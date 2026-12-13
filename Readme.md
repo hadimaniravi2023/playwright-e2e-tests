@@ -476,6 +476,7 @@ Note:   ...devices["Desktop Chrome"], this line above becuse it will pick it fro
 
 Refere for More Configuration from URl : https://peter.sh/experiments/chromium-command-line-switches/
 
+# 
 -------
 # Instructions and Notes
 
@@ -484,7 +485,7 @@ Refere for More Configuration from URl : https://peter.sh/experiments/chromium-c
 ## Common Combinations
 
 ### For Stable CI Testing
-```ts
+----ts
 
 args:[
 "--no-sandbox",
@@ -495,7 +496,7 @@ args:[
 "--no-first-run",
 "--disable-default-apps"
 ]
-````
+-----
 
 ### For Cross-Origin Testing
 ts
@@ -506,16 +507,79 @@ args: [
 "--allow-running-insecure-content",
 "--disable-background-networking"
 ]
-````
+---
 
 ### For Mobile
 
-``ts
+---ts
 args: [
 "--use-mobile-user-agent",
 "--touch-events=enabled",
 "--enable-viewport-meta"
 ]
+
+# 130. Understanding Hooks
+There are 4 hooks-->BeforeAll, AfterAll, BeforeEach and  AfterEach
+
+# 131. Practical Demo - Hooks
+How to minimize the code? -->CTRL+A & CTRL+K & CTRL+0(Zero)
+How to Maximize the code? -->CTRL+A & CTRL+K & CTRL+j
+How to Format/Align with line? -->CTRL+A & CTRL+K & CTRL+F
+
+Note: How to log seperately? run as : npm run hooks-demo > output.log
+
+ 
+# 132. Global Setup
+# Instructions and Notes
+
+## In this session ...
+
+Refer Setup Part : https://playwright.dev/docs/test-global-setup-teardown#option-2-configure-globalsetup-and-globalteardown
+
+### pseudo-code
+1. [] Create `global-setup.ts` file
+2. [] As per the rule, export a single function that takes a config object
+3. [] Delete allure reporter
+    - [] Get the `allure-report` path
+    - [] Use `path` module to get the path
+    - [] Use `fs` native module's sync method `existsSync, rmSync` to delete files
+
+4. [] Link it to `config` file
+5. [] Run a simple test to confirm if allure results is deleted
+6. [] Add a `RUNNER' in `.env`
+7. [] Install `dotenv' package and load it in config file
+8. [] Add a logic to to delete only for `local' runs
+9. [] Done
+
+
+Note: Add below in the Playwright.config.ts
+/* Global Setup to Delete Allure Results */
+globalSetup: require.resolve("./tests/helpers/global-setup.ts"),
+
+Note: in Playwright.config.js
+Uncomment this line:
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+and Open Terminal -->Install dotenv(it is package)
+npm install -D dotenv
+
+After installation successfull: in Package.json file able to see the dontEvn Key with value
+
+"devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.14.0",
+    "dotenv": "^18.0.10"
+  }
+
+
+
+
+
+
+
 
 
 
