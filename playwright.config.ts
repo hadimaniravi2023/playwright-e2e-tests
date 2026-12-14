@@ -10,6 +10,8 @@ import path from 'path';
 //dotenv.config({ path: path.resolve(__dirname, '.env') }); //Not Working existing code
 dotenv.config({ path: path.resolve(__dirname, "tests-examples", ".env") });
 
+
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -35,6 +37,8 @@ export default defineConfig({
 /* Global Setup to Delete Allure Results */
 //globalSetup: require.resolve("./tests/helpers/global-setup.ts"),
 globalSetup: require.resolve(`./tests/helpers/global-setup.ts`),
+//Tear down 133 for Global Teardown
+globalTeardown: require.resolve(`./tests/helpers/global-teardown.ts`),
 
   /* Configure level Assert timeout*/
 expect: {timeout: 10_000},

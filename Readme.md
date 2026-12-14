@@ -525,6 +525,8 @@ There are 4 hooks-->BeforeAll, AfterAll, BeforeEach and  AfterEach
 How to minimize the code? -->CTRL+A & CTRL+K & CTRL+0(Zero)
 How to Maximize the code? -->CTRL+A & CTRL+K & CTRL+j
 How to Format/Align with line? -->CTRL+A & CTRL+K & CTRL+F
+How to comment the code? --> Press Ctrl + K, Ctrl + C
+How to un-comment the code? --> Press Ctrl + K, Ctrl + U
 
 Note: How to log seperately? run as : npm run hooks-demo > output.log
 
@@ -584,6 +586,17 @@ After installation successfull: in Package.json file able to see the dontEvn Key
 
 
 # 133. Global Teardown Setup
+## Global Teardown setup
+### pseudo-code
+1. Create `global-teardown.ts`  under `helper`
+2. Link it to the `config`
+3. Done
+
+Note: in Playwright.config.ts--> Add below line code
+//Tear down 133 for Global Teardown
+globalTeardown: require.resolve(`./tests/helpers/global-teardown.ts`),
+
+
 
 
 
