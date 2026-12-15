@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, devices } from "@playwright/test";
 test("Should load homepage with correct title", async ({ page }) => {
   // 1. Go to the homepage
   await page.goto("https://katalon-demo-cura.herokuapp.com/");
@@ -53,8 +53,21 @@ test("Should demo config", async ({page}, testInfo) =>{
   console.log('>> config at run-time : ${JSON.stringify(testInfo.config)}');
 });
 
-test.only("should demo fixture", async ({page, browserName}, testInfo) =>{
+test("should demo fixture", async ({page, browserName}, testInfo) =>{
   console.log(`>> browserName at run-time : ${browserName}`);
 });
 
+//134. Multple Browser Tests Note: While running add test.only
+test("should demo devices", async ({page}, testInfo) =>{
+  console.log(`>> the list of devices : ${Object.keys(devices)}`);
+});
 
+
+//# 137. Running Tests Parallel
+test("should demo parallel run 1",{ tag: "@demo"}, async ({ page }, testInfo) => {
+  await page.goto("https://katalon-demo-cura.herokuapp.com/");
+});
+
+test("should demo parallel run",{ tag: "@demo"}, async ({ page }, testInfo) => {
+  await page.goto("https://katalon-demo-cura.herokuapp.com/");
+});

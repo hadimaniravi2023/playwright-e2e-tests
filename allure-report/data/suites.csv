@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","2920","should demo parallel run","chromium","2026-12-15","passed","2026-12-15","","demo\mytest.spec.ts","",""
+"","4445","should demo parallel run 1","Galaxy A55","2026-12-15","passed","2026-12-15","","demo\mytest.spec.ts","",""
+"","4732","should demo parallel run","Galaxy A55","2026-12-15","passed","2026-12-15","","demo\mytest.spec.ts","",""
+"","3037","should demo parallel run 1","chromium","2026-12-15","passed","2026-12-15","","demo\mytest.spec.ts","",""

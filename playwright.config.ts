@@ -101,10 +101,10 @@ expect: {timeout: 10_000},
     //   use: { ...devices["Desktop Firefox"] },
     // }, 
 
-    /* {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
-    }, */
+    //  {
+    //   name: "webkit",
+    //   use: { ...devices["Desktop Safari"], ignoreHTTPSErrors: true },
+    // }, 
 
     /* Test against mobile viewports. */
     // {
@@ -125,6 +125,12 @@ expect: {timeout: 10_000},
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
+
+    //Mobile Device Testing
+    {
+      name: 'Galaxy A55',
+      use: {...devices["Galaxy A55"]}
+    }
   ],
 
   /* Run your local dev server before starting the tests */

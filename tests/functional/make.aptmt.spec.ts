@@ -23,9 +23,16 @@ test.describe("Make Appointment", () => {
     await expect(page.locator("h2")).toContainText("Make Appointment");
   });
 
-
-  test("test make an appointment with non-default values", async ({ page }) => {
+// 134. commented some line as per requirement of the course
+  
+//Note: 134 commented: test("test make an appointment with non-default values", async ({ page }) => {
+  test("test make an appointment with non-default values", async ({ page }, testInfo) => {
   //await page.goto("https://katalon-demo-cura.herokuapp.com/");
+  
+  //Noted: 124 Added below only one line Console.log
+  console.log(` >> current config \n : ${JSON.stringify(testInfo.config )}`);
+
+
   await page
     .getByLabel("Facility")
     .selectOption("Hongkong CURA Healthcare Center");

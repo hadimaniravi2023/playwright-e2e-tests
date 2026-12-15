@@ -585,6 +585,8 @@ After installation successfull: in Package.json file able to see the dontEvn Key
   }
 
 
+Note: Allure Report Open Automatically : npm run login:global
+
 # 133. Global Teardown Setup
 ## Global Teardown setup
 ### pseudo-code
@@ -595,6 +597,93 @@ After installation successfull: in Package.json file able to see the dontEvn Key
 Note: in Playwright.config.ts--> Add below line code
 //Tear down 133 for Global Teardown
 globalTeardown: require.resolve(`./tests/helpers/global-teardown.ts`),
+
+# 134. Multi-Browser Tests
+mytest.spec.ts file--> Add `devices` in import 
+import { test, expect, devices } from "@playwright/test";
+
+Added the Below line 
+//134. Multple Browser Tests mytest.spec.ts file
+test.only("should demo devices", async ({page}, testInfo) =>{
+  console.log(`>> the list of devices : ${Object.keys(devices)}`);
+});
+
+--> npm run demo
+
+--> From Console take or copy the log: list of divces
+# -->Under debug folder-->list-of-devices.txt (create it)
+And Format , withe new line 
+
+# 135. [Mobile] Device Emulation (Pending for debug under folder)  Pending
+In Playwright.config.ts file --Add Mobile devices:
+
+//Mobile Device Testing
+    {
+      name: 'Galaxy A55',
+      use: {...devices["Galaxy A55"]}
+    }
+
+    Run: npm run make-aptmt
+
+create file under Deubg--> config-at-runtime.json
+Noted From gerenerated Allure Report --Galaxy A55 and Open the Report --stdout and Copy the Current config and paste it in Config-at-runtime.json
+
+
+
+# 136. Understanding Playwright Parallelism 
+## In this session ...
+
+** Understanding Playwright Parallelism **
+1. Do you know the number of CPU of your current machine?
+   1. `node -e "console. log ('CPU cores:', require('os') . cpus() . length)"`
+   ---> Console gives --> `CPU Cores: 12`
+
+2. Do you know how many tests you have in the current projects?
+  1. `npx playwright test --list`
+    -->Console will give the total Count as `Total: 72 tests in 21 files`
+
+3. What are the key components/setting affect the parall runs?
+
+4. Reference: https://playwright.dev/docs/test-parallel
+5. Done!
+
+# 137. Running Tests Parallel
+in Playwright.config.ts -->make fully parallel: true
+/* Run tests in files in parallel */
+  fullyParallel: true,
+
+Note: Part of code added in the mytest.spec.ts file
+In Package.json --> added tag:   "demo:parallel": "npx playwright test --grep @demo",  
+
+-->Open Terminal -->npm run demo:parallel
+Refer: How to Run Parallel ? --> https://playwright.dev/docs/test-parallel
+
+
+# 138. Setting up tsconfig.json file
+## In this session ...
+
+** Setting up tsconfig.json file **
+1. Create `tsconfig.json` file in the root dir
+2. Have the following content
+
+ts
+{
+      "compilerOptions": {
+      "target": "ESNext",
+      "nodule": "CommonJS",
+      "resolveJsonModule": true,
+      "esModuleInterop": true,
+      "strict": false,
+      "noImplicitAny": false
+      },
+"include": ["tests/**/*.ts", "data/**/*.ts", "playwright.config.ts"],
+"exclude": ["node_modules", "dist"]
+}
+
+
+Refer this one: https://www.typescriptlang.org/tsconfig/
+Run as Terminal : Open Terminal -->npm run demo:parallel
+
 
 
 
