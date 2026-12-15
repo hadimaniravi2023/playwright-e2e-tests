@@ -685,6 +685,36 @@ Refer this one: https://www.typescriptlang.org/tsconfig/
 Run as Terminal : Open Terminal -->npm run demo:parallel
 
 
+# 139. Understanding Data
+Completed Refer the Screenshot in mobile
+
+# 140. Handling Static/Constants Data
+
+## In this session ...
+
+** Handling Static/Constants Data **
+1. Keep all constants/static data in `constants.json` under the `/data` folder
+2. Start importing the `json` when required
+3. Done !
+
+Note: In mytest.spec.ts  add below details
+1. Import folder as : import constants from "../../data/constants.json";
+2. test.only("should demo constant data", async ({ page }, testInfo) => {
+  console.log(` >> the constant data : ${JSON.stringify(constants.STATUSCODES)}`);
+});
+
+Run: npm run demo
+--> will get console as : >> the constant data : {"success":200,"validationError":400}
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,4 +1,6 @@
 import { test, expect, devices } from "@playwright/test";
+import constants from "../../data/constants.json";
+
 test("Should load homepage with correct title", async ({ page }) => {
   // 1. Go to the homepage
   await page.goto("https://katalon-demo-cura.herokuapp.com/");
@@ -70,4 +72,9 @@ test("should demo parallel run 1",{ tag: "@demo"}, async ({ page }, testInfo) =>
 
 test("should demo parallel run",{ tag: "@demo"}, async ({ page }, testInfo) => {
   await page.goto("https://katalon-demo-cura.herokuapp.com/");
+});
+
+//# 140. Handling Static/Constants Data
+test.only("should demo constant data", async ({ page }, testInfo) => {
+  console.log(` >> the constant data : ${JSON.stringify(constants.STATUSCODES)}`);
 });
