@@ -707,6 +707,100 @@ Run: npm run demo
 --> will get console as : >> the constant data : {"success":200,"validationError":400}
 
 
+# 141. Paramerterizing Tests - forEach Dataset
+-->Under Data folder-->Create `test-data.ts` file
+
+** Paramerterizing Tests - forEach Dataset **
+1. Create `test-data.ts` file under `/data` folder
+2. Create a Class `TestData` and create a `static` method
+3. Update test data combo
+
+
+<!-- * Test data combinations
+*
+* 1. Dropdown
+* - Tokyo CURA Healthcare Center
+* - Hongkong CURA Healthcare Center
+* - Seoul CURA Healthcare Center
+*
+
+* 2. Healthcare Program
+  - Medicare
+ - Medicaid
+ - None
+
+* 3. Different date
+ - 05/10/2025
+ - 05/11/2025
+ - 05/12/2025 -->
+
+4. Access the data confirm the iteration
+5. Apply it to `spec` file
+6. Done!
+
+Note: Under Debug folder -->Create `play.ts` file
+
+-->Run the `play.ts` file-->Open terminal --> (for windows)npx tsx debug/play.ts(Note :if first time it will ask for installation)
+-->For Mac device: node debug/play.ts
+
+--> Terminal -> npm run parameter:make-aptmnt
+
+# 142. Global Data Setup - Dynamic Data
+** Global Data Setup - Dynamic Data **
+1. Intialize a global variable in `global-setup.ts` file
+2. Set anywhere in projects usings `node.process .< KEY>` file 
+3. Access it anywhere, optionally we can reset in `global-teardown.ts` file
+4. Done !
+
+Run : npm run parameter:make-aptmnt
+
+While Run we are able to see the login cookies:
+ >> Login Cookies : [{"name":"PHPSESSID","value":"n8o196c06d1t7jd62da8qj63vh4mri1f","domain":"katalon-demo-cura.herokuapp.com","path":"/","expires":-1,"httpOnly":false,"secure":false,"sameSite":"Lax"}]
+[chromium] › tests\demo\parameter.make-aptmnt.spec.ts:43:5 › Make Appointment › TC002 : should make an appointment with non-default values
+ >> Login Cookies : [{"name":"PHPSESSID","value":"upp429kb32ouq7tn37ao8lru7c2bd5cu","domain":"katalon-demo-cura.herokuapp.com","path":"/","expires":-1,"httpOnly":false,"secure":false,"sameSite":"Lax"}]
+[chromium] › tests\demo\parameter.make-aptmnt.spec.ts:43:5 › Make Appointment › TC003 : should make an appointment with non-default values
+ >> Login Cookies : [{"name":"PHPSESSID","value":"td17do2li5sp8tt0hlr4unmdlkirg0om","domain":"katalon-demo-cura.herokuapp.com","path":"/","expires":-1,"httpOnly":false,"secure":false,"sameSite":"Lax"}]
+
+ # 143. Handling Environment Specific Data
+ # ** Handling Environment Specific Data **
+ 
+
+# __Steps_To_Follow _:
+
+# ** Create a config fixture **:
+1. Create a new fixture `config-fixtures.ts` under `/helpers`
+  Note: Refere from this : https://playwright.dev/docs/test-parameterize#parameterized-projects
+
+2. Follow the docs and 
+    1. Define `EnvConfig` type and target  fields
+    2. `Define an option and provide a default value.`
+
+    The existing `test` function will extend the custom variables 
+
+# ** Create a new config **:
+1. ✅Create a new config file `test.playwright.config.ts` under `/config` folder
+2. [Rule]: There should be one function that has to `export default defineConfig`
+3. Change the root config export to
+   1. `export default defineConfig({})` --> `export const baseConfig = defineConfig({})`
+4. Import `root` config `import { baseConfig } from " .. /playwright.config.ts";`
+5. Extend the root config setting with `spread operator`
+
+The new `config` will extend the old config settings
+
+# Note :  Open the Emoji & Symbol Picker ? -->
+• macOS (shown in your screenshot): Control + Command + Space
+• Windows: Windows Key + . (period) or Windows Key + ; (semicolon)
+
+--> Search by name: Start typing words like arrow, star, cross, warning, heart, or math to filter matching icons
+# --------
+
+
+
+
+
+
+
+
 
 
 

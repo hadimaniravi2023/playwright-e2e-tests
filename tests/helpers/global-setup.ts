@@ -18,4 +18,12 @@ export default async function globalSetup(config: FullConfig) {
     }
   }
   console.log(`[INFO]: Completed the Global Setup ....`);
+
+  // All other one-off tasks  go here....
+
+  //# 142. Global Data Setup - Dynamic Data
+  // Set the login cookie global variable
+  process.env.LOGIN_COOKIES = undefined; // Initialize the variable to undefined
+
 }
+

@@ -18,14 +18,16 @@ dotenv.config({ path: path.resolve(__dirname, "tests-examples", ".env") });
 
 console.log('Hello from Config file');
 
-export default defineConfig({
+//Commented blow line before  143. Handling Environment Specific Data and added new for 143. Handling Environment Specific Data
+//export default defineConfig({
+export const baseConfig = defineConfig({
   testDir: "./tests",
 /*gobalTimeout: 10_000,*/
  //globalTimeout: 60_000,
  globalTimeout: 3 * 60 * 60 * 1000, //- 3 hours
 
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -74,9 +76,11 @@ expect: {timeout: 10_000},
     trace: "on-first-retry",
     ignoreHTTPSErrors: true,
     navigationTimeout: 30_000,
-   // screenshot: "on"
-   screenshot: "only-on-failure",
-   //later required for uncomment
+    
+    screenshot: "on"
+    //screenshot: "only-on-failure",
+   
+    //later required for uncomment
   //video: "retain-on-failure",
   //actionTimeout: 10_000
   },

@@ -13,6 +13,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "parameter:make-aptmnt": "npx playwright test tests/demo/parameter.make-aptmnt.spec.ts --project=chromium --headed",
     "demo:parallel": "npx playwright test --grep @demo",
     "login:global": "npx playwright test tests/functional/login.spec.ts",
     "hooks1-demo": "npx playwright test tests/demo/hooks-demo1.spec.ts --project=chromium --headed",
