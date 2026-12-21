@@ -794,6 +794,35 @@ The new `config` will extend the old config settings
 --> Search by name: Start typing words like arrow, star, cross, warning, heart, or math to filter matching icons
 # --------
 
+# 144. Practical Demo - Handling Environment Specific Data
+
+### Session 2: Run Test With New Env Config
+
+1. ✅Import the `EnvConfig` from helper folder
+2. ✅Extend the new config to extend the `EnvConfig` type
+3. ✅Add the custom env variables under `use` object to the config
+   1. e.g. `https://katalon-demo-cura.herokuapp.com/`
+4. ✅Run the command below and confirm the number of tests
+  1. `npx playwright test --config=config/test.playwright.config.ts --list`
+  ->Run above command it will give Resuls as  ` Total: 84 tests in 22 files`
+5. You would see  `Error: No tests found` - why?
+  1. Update `testDir`
+6. Use the variable in `spec` file
+7. Add a new key in `scripts` section with `--config` option
+8. Try with new `env` config file and run and prove it works
+9. Done! 👍🎯
+
+File name: make.aptmt144.spec.ts
+ // 1. Luanch the URL and Assert the title and header text
+    //await page.goto("https://katalon-demo-cura.herokuapp.com/"); //Noted Commented for 144
+//Get the URL from Config file
+const envConfig=testInfo.project.use as any
+//Other Option to ignore error below (.appURL) --> @ts-ignore (note: but not recommended)
+await page.goto(envConfig.appURL);
+
+# Go to `test.playwright.config.ts` file --> Right click on file-->Copy Relative path and add into the
+  package.json as `"test:make-aptm-144": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt144.spec.ts --headed",`
+
 
 
 
