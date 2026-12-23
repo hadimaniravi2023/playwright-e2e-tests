@@ -1,0 +1,4 @@
+testId,facility,hcp,visitdt,comment
+TC001,Tokyo CURA Healthcare Center,Medicare,05/10/2026,Test Case ID 01
+TC002,Hongkong CURA Healthcare Center,Medicaid,05/11/2026,Test Case ID 02
+TC003,Seoul CURA Healthcare Center,None,05/09/2026,Test Case ID 03

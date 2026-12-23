@@ -144,3 +144,5 @@ expect: {timeout: 10_000},
   //   reuseExistingServer: !process.env.CI,
   // },
 });
+
+export default baseConfig;

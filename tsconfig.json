@@ -4,10 +4,15 @@
       "module": "CommonJS",
       "resolveJsonModule": true,
       "esModuleInterop": true,
+      //Note: Below line is added for not imported fs and path 146. Read Data From CSV File
+      "types": ["node"],
       "strict": false,
       "noImplicitAny": false
       },
-"include": ["tests/**/*.ts", "data/**/*.ts", "playwright.config.ts"],
+//Note: Below line is commented for not imported fs and path 146. Read Data From CSV File
+//"include": ["tests/**/*.ts", "data/**/*.ts", "playwright.config.ts"], 
+"include": ["tests/**/*.ts", "data/**/*.ts", "debug/**/*.ts", "playwright.config.ts"],
+
 "exclude": ["node_modules", "dist"]
 }
 

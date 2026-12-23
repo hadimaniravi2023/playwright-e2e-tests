@@ -823,6 +823,135 @@ await page.goto(envConfig.appURL);
 # Go to `test.playwright.config.ts` file --> Right click on file-->Copy Relative path and add into the
   package.json as `"test:make-aptm-144": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt144.spec.ts --headed",`
 
+  run--> npm run test:make-aptm-144
+
+  # 145. Handling Sensitive Data
+** Handling Sensitive Data **
+1. Check or install if `dotenv` if not,
+   1. `npm install -D dotenv`
+2. Set the variables in `.env` config file
+3. Start using them withm `process.env .< varname>`
+4. Done !
+
+Note: tsconfig.json file-->"strict": false, --> So no need to give Qustion Mark or !(Exclamtion in script)
+
+--> in File : (tests/functional/make.aptmt145.spec.ts)-->
+await page.getByLabel("Username").fill(process.env.TEST_USER_NAME);
+    await page.getByLabel("Password").fill(process.env.TEST_USER_PASSWORD);
+
+    -->In Package.JSON File Added -->`test:make-aptm-145": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt145.spec.ts --headed",
+
+    --->Now Run -->npm run test:make-aptm-145
+
+# 146. Read Data From CSV File
+### Steps Pseudocode
+1. Create a `.csv` file with test data
+  --> Data-->Functional Folder-->Create `make-aptmnt-test-data.csv` file
+  and Copy the relative path fro file
+    Note: How to Open csv file(make-aptmnt-test-data.csv)?-->ALT+SHIFT+R
+
+  and add into the `play146.ts` file as belwo
+  "path.resolve(`${process.cwd}data/functional/make-aptmnt-test-data.csv`)"
+2. Read the file with native `fs` module
+3. Parse the csv data -> Array of data (install csv-parse)
+4. Console out the data
+5. Done 🎯
+
+-->Note File Created -->Play146.ts (under Debug folder)
+
+** Reference **
+1. Nodejs Doco: https://nodejs.org/docs/latest/api/fs.html#synchronous-api
+2. Refer the Document : https://nodejs.org/docs/latest/api/fs.html  - For File System
+---
+
+# Note How to change the backword slash to forward slash in VS Code?
+ -->Settings(left side bottom in VS Code) --?Settings again--> Search Relative Path --> Change to '/'
+
+#  Data Folder --> debug Folder ---> Play146.ts
+ --> Run in Terminal ---> fo windows : npx tsx debug\play146.ts (for Mac `node debug\play146.ts`)
+ -->Result : 
+ testId,facility,hcp,visitdt,comment
+TC001,Tokyo CURA Healthcare Center,Medicare,05/10/2026,Test Case ID 01
+TC002,Hongkong CURA Healthcare Center,Medicaid,05/11/2026,Test Case ID 02
+TC003,Seoul CURA Healthcare Center,None,05/09/2026,Test Case ID 03
+
+--> Note : Terminal --Install CSV-Parse --> npm i --save-dev csv-parse
+--Go to Package.json file---> check the In devDependencies "csv-parse" is added (Ex: "csv-parse": "^7.0.3",)
+"devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.14.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10"
+  }
+
+and Similary for chalk: Run in Terminal : npm i --save-dev chalk
+"devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.14.0",
+    "chalk": "^6.0.1",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10"
+  }
+
+----> Adding csv-parse --> terminal :  npx tsx debug\play146.ts
+--> Result : 
+[
+  {
+    testId: 'TC001',
+    facility: 'Tokyo CURA Healthcare Center',
+    hcp: 'Medicare',
+    visitdt: '05/10/2026',
+    comment: 'Test Case ID 01'
+  },
+  {
+    testId: 'TC002',
+    facility: 'Hongkong CURA Healthcare Center',
+    hcp: 'Medicaid',
+    visitdt: '05/11/2026',
+    comment: 'Test Case ID 02'
+  },
+  {
+    testId: 'TC003',
+    facility: 'Seoul CURA Healthcare Center',
+    hcp: 'None',
+    visitdt: '05/09/2026',
+    comment: 'Test Case ID 03'
+  }
+]
+
+147. Build Helper Function
+
+# Make the CSV Reader file code as re-usable function
+
+function readCSV(filepath: string) : any [] {
+  // Read File
+  const csvDataStr = fs.readFileSync(filepath, { encoding: "utf-8" });
+  //Parse the csv data -> Array of data (install csv-parse)
+  const csvDataArr = parse(csvDataStr, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+  });
+  return csvDataArr
+}
+
+//Unit Testing
+const filePath = path.resolve(`${process.cwd()}/data/functional/make-aptmnt-test-data.csv`);
+const csvData=readCSV(filePath)
+console.log("Unit Testing :", csvData);
+
+# Refer the play146.ts file in this project
+
+Note: Create file under Helpers-->file-helper.ts and logger.ts
+
+
+# 148. Run Parameterized Test Using CSV Data
+--> Created spec file : as `csv-148.parameter.make-aptmnt.spec.ts`
+--> Run 
+
+
 
 
 

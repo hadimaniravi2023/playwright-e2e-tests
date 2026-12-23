@@ -13,6 +13,8 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
+    "csv146-parameter:make-aptmnt": "npx playwright test tests/demo/csv-148.parameter.make-aptmnt.spec.ts --project=chromium --headed",
+    "test:make-aptm-145": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt145.spec.ts --headed",
     "dev:make-aptm-144": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/make.aptmt144.spec.ts --headed",
     "test:make-aptm-144": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt144.spec.ts --headed",
     "parameter:make-aptmnt": "npx playwright test tests/demo/parameter.make-aptmnt.spec.ts --project=chromium --headed",
@@ -41,6 +43,8 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.12",
     "allure-playwright": "^3.14.0",
+    "chalk": "^6.0.1",
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10"
   }
 }
