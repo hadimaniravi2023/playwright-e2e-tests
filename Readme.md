@@ -949,9 +949,18 @@ Note: Create file under Helpers-->file-helper.ts and logger.ts
 
 # 148. Run Parameterized Test Using CSV Data
 --> Created spec file : as `csv-148.parameter.make-aptmnt.spec.ts`
---> Run 
+--> Note: In package.json file --> added as `"csv146-parameter:make-aptmnt": "npx playwright test tests/demo/csv-148.parameter.make-aptmnt.spec.ts --project=chromium --headed",`
+--> Run Terminal: npm run csv-148.parameter.make-aptmnt.spec.ts
 
+# 149. Logger Setup
 
+** Logger Setup **
+1. Install Chalk -> `npm i -- save-dev chalk`
+   Note: Done in the above (# 146. Read Data From CSV File)
+2. Create a file -> `tests/helpers/logger.ts`
+3. Import the log function and start logging
+4. Run a test and see the logs
+5. Done!✅
 
 
 
