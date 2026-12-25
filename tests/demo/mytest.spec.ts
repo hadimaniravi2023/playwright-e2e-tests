@@ -1,5 +1,6 @@
 import { test, expect, devices } from "@playwright/test";
 import constants from "../../data/constants.json";
+import { log } from "../helpers/loggers.js";
 
 test("Should load homepage with correct title", async ({ page }) => {
   // 1. Go to the homepage
@@ -75,6 +76,28 @@ test("should demo parallel run",{ tag: "@demo"}, async ({ page }, testInfo) => {
 });
 
 //# 140. Handling Static/Constants Data
-test.only("should demo constant data", async ({ page }, testInfo) => {
+//test.only("should demo constant data", async ({ page }, testInfo) => {
+  test("should demo constant data", async ({ page }, testInfo) => {
   console.log(` >> the constant data : ${JSON.stringify(constants.STATUSCODES)}`);
+});
+
+
+//# 151. Basics of TypeScript Class
+test.only("should demo a click action", async ({ page }, testInfo) => {
+  //commented for below line for 151 then added Base page action
+  // //default action
+  // await page.goto("https://katalon-demo-cura.herokuapp.com/");
+  // let ele = page.getByRole("link", { name: "Make-Appointment" });
+  // await ele.click();
+
+  //Base page action
+  await page.goto("https://katalon-demo-cura.herokuapp.com/");
+  let ele = page.getByRole("link", { name: "Make-Appointment" });
+  try {
+    await expect(ele).toBeVisible({ timeout: 10_000 }); //custom timeout : default -5 Seconds
+    await ele.click();
+  } catch (error) {
+    await log("error", `Failed to click element: ${ele.toString()}, original error: ${error}`);
+    throw error;
+  }
 });

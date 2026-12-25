@@ -13,7 +13,6 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-   
     "test:make-aptm-149-Logger": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt149-Logger.spec.ts --headed",
     "csv146-parameter:make-aptmnt": "npx playwright test tests/demo/csv-148.parameter.make-aptmnt.spec.ts --project=chromium --headed",
     "test:make-aptm-145": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt145.spec.ts --headed",

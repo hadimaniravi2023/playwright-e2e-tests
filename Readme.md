@@ -962,13 +962,24 @@ Note: Create file under Helpers-->file-helper.ts and logger.ts
 4. Run a test and see the logs
 5. Done!✅
 
+In Package JSOn Created: 
+`"test:make-aptm-149-Logger": "npx playwright test --config=config/test.playwright.config.ts tests/functional/make.aptmt149-Logger.spec.ts --headed",`
+-->Run Terminal --> npm run test:make-aptm-149-Logger
 
+# 150. Page Object Model Overview
+# What's a page object?
+A page or section of a web page as an object.
 
+In technical terms, an object can have properties (i.e elements) and methods (i.e. actions)
 
+# 151. Basics of TypeScript Class
+-->Create-->`student.ts` file under debug folder
+--> Now We need to call method or defination from `student.ts` --> So create `playstudent.ts` under same debug folder
 
+--> Run Terminal-->npx tsx debug/playstudent.ts
 
-
-
+-->mytest.spec.ts --> Added part of code
+--> And Run the Terminal: npm run demo
 
 
 
